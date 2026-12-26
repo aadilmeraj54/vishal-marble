@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Search, ShoppingBag, MessageCircle, Layers } from "lucide-react";
+import { useCart } from "@/components/CartContext";
 
 type Product = {
   id: string;
@@ -105,7 +106,9 @@ const sampleProducts: Product[] = [
 const categories = ["All", "Marble", "Granite", "Tiles", "Sanitaryware"] as const;
 
 export default function CatalogPage() {
-  const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>("All");
+  const { addItem } = useCart();
+  const [selectedCategory, setSelectedCategory] =
+    useState<(typeof categories)[number]>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredProducts = useMemo(() => {
@@ -227,7 +230,15 @@ export default function CatalogPage() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <button
-                      onClick={() => alert(`Added "${product.name}" (Cart Drawer coming next!)`)}
+                      onClick={() =>
+                        addItem({
+                          id: product.id,
+                          name: product.name,
+                          category: product.category,
+                          price: product.price,
+                          unit: product.unit,
+                        })
+                      }
                       className="inline-flex items-center justify-center gap-1.5 bg-[#223631] hover:bg-[#182723] text-white text-xs font-medium py-2.5 px-3 rounded-md transition-colors"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
