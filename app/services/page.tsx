@@ -55,7 +55,7 @@ export default function ServicesPage() {
         `• Site Address: ${address || "Not specified"}\n` +
         `• Notes: ${notes || "None"}`
     );
-    window.open(`https://wa.me/91XXXXXXXXXX?text=${message}`, "_blank");
+    window.open(`https://wa.me/918409949407?text=${message}`, "_blank");
     setSubmitted(true);
   };
 

@@ -69,7 +69,8 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-[#E5E2DC]/85">
               <li>Italian &amp; Indian Marble</li>
               <li>Polished &amp; Flamed Granite</li>
-              <li>Vitrified &amp; Wall Tiles</li>
+              <li>Wall Tiles &amp; Floor Tiles</li>
+              <li>Vitrified &amp; Sanitaryware</li>
               <li>CPVC &amp; PVC/UPVC Pipes</li>
               <li>Water Storage Tanks</li>
             </ul>
