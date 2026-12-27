@@ -15,7 +15,7 @@ export default function ContactPage() {
     const encoded = encodeURIComponent(
       `Hello Vishal Marble,\n• Name: *${name}*\n• Phone: ${phone}\n• Message: ${message}`
     );
-    window.open(`https://wa.me/91XXXXXXXXXX?text=${encoded}`, "_blank");
+    window.open(`https://wa.me/918409949407?text=${encoded}`, "_blank");
     setSent(true);
   };
 
