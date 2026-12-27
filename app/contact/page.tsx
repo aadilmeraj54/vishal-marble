@@ -44,7 +44,7 @@ export default function ContactPage() {
                 <MapPin className="w-5 h-5 text-[#8C0A09] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-white">Showroom Address</p>
-                  <p>Main Road Showroom, Your City</p>
+                  <p>Supriya Chawwani Road, NH-727, Bettiah, Bihar 845438</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -58,14 +58,15 @@ export default function ContactPage() {
                 <Mail className="w-5 h-5 text-[#8C0A09] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-white">Email</p>
-                  <p>info@vishalmarble.com</p>
+                  <p>vishalmarble.2004@gmail.com</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-[#8C0A09] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-white">Business Hours</p>
-                  <p>Mon – Sun: 9:30 AM – 8:00 PM</p>
+                  <p>Monday – Saturday: 9:30 AM – 7:00 PM</p>
+                  <p>Sunday: 9:30 AM – 4:00 PM</p>
                 </div>
               </li>
             </ul>
