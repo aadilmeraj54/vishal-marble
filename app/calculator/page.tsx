@@ -63,7 +63,7 @@ export default function CalculatorPage() {
         `• Estimated Total: *₹${Math.round(calculation.estimatedCost).toLocaleString("en-IN")}*\n\n` +
         `Please confirm availability and best showroom price.`
     );
-    window.open(`https://wa.me/91XXXXXXXXXX?text=${message}`, "_blank");
+    window.open(`https://wa.me/918409949407?text=${message}`, "_blank");
   };
 
   return (

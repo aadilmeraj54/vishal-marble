@@ -2,101 +2,102 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, ShoppingBag, Phone } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ShoppingBag, Menu, X } from "lucide-react";
+import { useCart } from "./CartContext";
 
 const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "Catalog", href: "/catalog" },
-  { name: "Boring & Pipes", href: "/boring-fittings" },
-  { name: "Calculator", href: "/calculator" },
-  { name: "Services", href: "/services" },
-  { name: "Projects", href: "/projects" },
-  { name: "Contact", href: "/contact" },
+  { href: "/", label: "Home" },
+  { href: "/catalog", label: "Catalog" },
+  { href: "/boring-fittings", label: "Boring & Pipes" },
+  { href: "/calculator", label: "Calculator" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const { openCart, totalItems } = useCart();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#223631] text-white border-b border-white/10 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/" className="flex flex-col leading-none group">
-            <span className="font-serif text-2xl font-bold tracking-wider text-white">
-              VISHAL <span className="text-[#E5E2DC]">MARBLE</span>
-            </span>
-            <span className="text-[10px] tracking-[0.25em] uppercase text-[#E5E2DC]/75 mt-1">
-              Stone • Tiles • Plumbing
-            </span>
-          </Link>
+    <header className="sticky top-0 z-40 bg-[#223631] text-white border-b border-white/10 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        {/* Typographic Wordmark Logo */}
+        <Link href="/" className="flex flex-col leading-none group">
+          <span className="font-serif text-xl sm:text-2xl font-bold tracking-[0.08em] text-[#E5E2DC] group-hover:text-white transition-colors">
+            VISHAL MARBLE
+          </span>
+          <span className="text-[9px] sm:text-[10px] font-medium tracking-[0.28em] text-[#E5E2DC]/70 mt-1.5 uppercase">
+            Stone &bull; Tiles &bull; Plumbing
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-6">
-            {navLinks.map((link) => (
+        {/* Desktop Nav Links */}
+        <nav className="hidden lg:flex items-center gap-6">
+          {navLinks.map((link) => {
+            const active = pathname === link.href;
+            return (
               <Link
-                key={link.name}
+                key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-[#E5E2DC] hover:text-white transition-colors"
+                className={`text-sm font-medium transition-colors ${
+                  active
+                    ? "text-white border-b-2 border-[#8C0A09] pb-1"
+                    : "text-[#E5E2DC]/80 hover:text-white"
+                }`}
               >
-                {link.name}
+                {link.label}
               </Link>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center space-x-4">
-            <Link
-              href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 bg-[#8C0A09] hover:bg-[#700807] text-white text-sm font-medium px-4 py-2.5 rounded-md transition-colors"
-            >
-              <Phone className="w-4 h-4" />
-              Get Quote
-            </Link>
-
-            <button
-              aria-label="Open Cart"
-              className="relative p-2 text-[#E5E2DC] hover:text-white transition-colors"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              <span className="absolute -top-0.5 -right-0.5 bg-[#8C0A09] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                0
+        {/* Right Actions: Cart + Mobile Menu */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={openCart}
+            className="relative inline-flex items-center justify-center p-2.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
+            aria-label="Open quote cart"
+          >
+            <ShoppingBag className="w-5 h-5" />
+            {totalItems > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 bg-[#8C0A09] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                {totalItems}
               </span>
-            </button>
+            )}
+          </button>
 
-            {/* Mobile Menu Toggle */}
-            <button
-              aria-label="Toggle Menu"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-[#E5E2DC] hover:text-white"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          <button
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden p-2 rounded-lg hover:bg-white/10 transition-colors"
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#182723] border-t border-white/10 px-4 py-4 space-y-2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-md text-sm font-medium text-[#E5E2DC] hover:bg-[#223631] hover:text-white transition-colors"
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="mt-2 block text-center bg-[#8C0A09] hover:bg-[#700807] text-white text-sm font-medium py-2.5 rounded-md transition-colors"
-          >
-            Get Quote
-          </Link>
-        </div>
+      {/* Mobile Dropdown Menu */}
+      {mobileOpen && (
+        <nav className="lg:hidden bg-[#1a2a26] border-t border-white/10 px-4 py-4 space-y-2">
+          {navLinks.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`block px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-[#8C0A09] text-white"
+                    : "text-[#E5E2DC]/85 hover:bg-white/10"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
       )}
     </header>
   );

@@ -21,7 +21,7 @@ export default function CartDrawer() {
         lines.join("\n") +
         `\n\n*Estimated Total: ₹${totalPrice.toLocaleString("en-IN")}*\n\nPlease confirm availability and final showroom price.`
     );
-    window.open(`https://wa.me/91XXXXXXXXXX?text=${message}`, "_blank");
+    window.open(`https://wa.me/918409949407?text=${message}`, "_blank");
   };
 
   return (

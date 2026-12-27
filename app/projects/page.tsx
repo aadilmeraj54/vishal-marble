@@ -2,133 +2,173 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, ArrowUpRight, Layers } from "lucide-react";
-import Link from "next/link";
+import { MapPin, Phone, Mail, Clock, MessageCircle, CheckCircle2, ExternalLink } from "lucide-react";
 
-const projects = [
-  {
-    id: "p1",
-    title: "Luxury Residence Flooring",
-    category: "Residential",
-    material: "Italian Statuario Marble",
-    location: "City Centre",
-    area: "3,200 sq. ft.",
-  },
-  {
-    id: "p2",
-    title: "Boutique Hotel Lobby",
-    category: "Commercial",
-    material: "Makrana White & Absolute Black Granite",
-    location: "Station Road",
-    area: "5,400 sq. ft.",
-  },
-  {
-    id: "p3",
-    title: "Modern Villa Interiors",
-    category: "Residential",
-    material: "Carrara Vitrified Tiles (2×4 ft)",
-    location: "New Colony",
-    area: "2,100 sq. ft.",
-  },
-  {
-    id: "p4",
-    title: "Commercial Complex Plumbing",
-    category: "Plumbing & Borewell",
-    material: "CPVC SDR 11 & Borewell Column Pipes",
-    location: "Industrial Area",
-    area: "Full Supply",
-  },
-];
+const MAPS_URL =
+  "https://www.google.com/maps/place/VISHAL+MARBLE/@26.8073312,84.5076899,17z/data=!3m1!4b1!4m6!3m5!1s0x39936f42905d07a1:0x57d6cfb548c823c4!8m2!3d26.8073312!4d84.5076899!16s%2Fg%2F11q1c_jmnv?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D";
 
-const filters = ["All", "Residential", "Commercial", "Plumbing & Borewell"] as const;
+export default function ContactPage() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
 
-export default function ProjectsPage() {
-  const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("All");
-
-  const filtered =
-    activeFilter === "All"
-      ? projects
-      : projects.filter((p) => p.category === activeFilter);
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const encoded = encodeURIComponent(
+      `Hello Vishal Marble,\n• Name: *${name}*\n• Phone: ${phone}\n• Message: ${message}`
+    );
+    window.open(`https://wa.me/918409949407?text=${encoded}`, "_blank");
+    setSent(true);
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div className="mb-10">
+      <div className="mb-12">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C0A09]">
-          Our Portfolio
+          Since 2004
         </p>
         <h1 className="font-serif text-4xl font-bold text-[#223631] mt-2">
-          Featured Projects Gallery
+          Visit Our Showroom
         </h1>
         <p className="mt-3 text-sm sm:text-base text-[#1C1C1C]/75 max-w-2xl">
-          A showcase of residential, commercial, and borewell supply projects
-          delivered with Vishal Marble materials.
+          More than two decades in the marble industry. Have questions about
+          marble lots, tile availability, or borewell pipe pricing? Reach out or
+          drop by our Bettiah showroom.
         </p>
       </div>
 
-      {/* Category Filter */}
-      <div className="flex flex-wrap gap-2 mb-10">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            onClick={() => setActiveFilter(filter)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-              activeFilter === filter
-                ? "bg-[#8C0A09] text-white"
-                : "bg-white text-[#223631] border border-[#E5E2DC] hover:border-[#223631]"
-            }`}
-          >
-            {filter}
-          </button>
-        ))}
-      </div>
-
-      {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filtered.map((project, idx) => (
-          <motion.div
-            key={project.id}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: idx * 0.08 }}
-            className="group bg-white border border-[#E5E2DC] rounded-2xl overflow-hidden hover:border-[#223631] hover:shadow-md transition-all"
-          >
-            <div className="h-52 bg-[#223631]/5 border-b border-[#E5E2DC] flex items-center justify-center relative">
-              <Layers className="w-12 h-12 text-[#223631]/25 group-hover:scale-110 transition-transform duration-300" />
-              <span className="absolute top-4 left-4 text-[11px] font-semibold uppercase tracking-wider bg-[#223631] text-white px-3 py-1 rounded-full">
-                {project.category}
-              </span>
-            </div>
-
-            <div className="p-6">
-              <div className="flex items-start justify-between gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Showroom Details */}
+        <div className="lg:col-span-5 space-y-5">
+          <div className="bg-[#223631] text-white rounded-2xl p-8 space-y-6">
+            <h2 className="font-serif text-2xl font-bold">Contact Details</h2>
+            <ul className="space-y-5 text-sm text-[#E5E2DC]/90">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#8C0A09] shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="font-serif text-2xl font-bold text-[#223631]">
-                    {project.title}
-                  </h2>
-                  <p className="text-sm text-[#1C1C1C]/70 mt-1">
-                    {project.material}
+                  <p className="font-semibold text-white">Showroom Address</p>
+                  <p className="leading-relaxed mt-0.5">
+                    Vishal Marble, Beside St. Joseph Girl&apos;s School, Supriya
+                    Chawwani Road, NH-727, Bettiah, Bihar 845438
                   </p>
+                  <a
+                    href={MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 mt-2 hover:text-[#E5E2DC]"
+                  >
+                    Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
                 </div>
-                <span className="text-xs font-semibold text-[#8C0A09] bg-[#8C0A09]/10 px-3 py-1 rounded-full shrink-0">
-                  {project.area}
-                </span>
-              </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-[#8C0A09] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-white">Phone / WhatsApp</p>
+                  <a href="tel:+918409949407" className="hover:underline">
+                    +91 840 9949 407
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#8C0A09] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-white">Email</p>
+                  <a
+                    href="mailto:vishalmarble.2004@gmail.com"
+                    className="hover:underline"
+                  >
+                    vishalmarble.2004@gmail.com
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#8C0A09] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-white">Business Hours</p>
+                  <p>Mon – Sat: 9:30 AM – 7:00 PM</p>
+                  <p>Sunday: 9:30 AM – 4:00 PM</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
 
-              <div className="mt-5 pt-4 border-t border-[#E5E2DC] flex items-center justify-between text-xs text-[#1C1C1C]/65">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#8C0A09]" />
-                  {project.location}
-                </span>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1 font-semibold text-[#223631] hover:text-[#8C0A09] transition-colors"
-                >
-                  Request Similar Quote <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
+        {/* Quick Inquiry Form */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="lg:col-span-7 bg-white border border-[#E5E2DC] rounded-2xl p-6 sm:p-8 shadow-sm"
+        >
+          <h2 className="font-serif text-2xl font-bold text-[#223631] mb-6 border-b border-[#E5E2DC] pb-4">
+            Send a Quick Inquiry
+          </h2>
+
+          {sent && (
+            <div className="mb-6 flex items-start gap-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm p-4 rounded-lg">
+              <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+              <p>Your message is ready to send in WhatsApp!</p>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#223631] mb-1.5">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full px-4 py-2.5 text-sm bg-[#F9F8F6] border border-[#E5E2DC] rounded-lg focus:outline-none focus:border-[#223631]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#223631] mb-1.5">
+                  Phone Number *
+                </label>
+                <input
+                  type="tel"
+                  inputMode="numeric"
+                  required
+                  maxLength={10}
+                  pattern="[0-9]{10}"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+                  placeholder="10-digit mobile number"
+                  className="w-full px-4 py-2.5 text-sm bg-[#F9F8F6] border border-[#E5E2DC] rounded-lg focus:outline-none focus:border-[#223631]"
+                />
               </div>
             </div>
-          </motion.div>
-        ))}
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#223631] mb-1.5">
+                How can we help? *
+              </label>
+              <textarea
+                rows={4}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell us about your stone, tile, or plumbing requirement..."
+                className="w-full px-4 py-2.5 text-sm bg-[#F9F8F6] border border-[#E5E2DC] rounded-lg focus:outline-none focus:border-[#223631]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#8C0A09] hover:bg-[#700807] text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Send Message on WhatsApp
+            </button>
+          </form>
+        </motion.div>
       </div>
     </div>
   );
