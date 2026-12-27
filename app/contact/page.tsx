@@ -51,7 +51,7 @@ export default function ContactPage() {
                 <Phone className="w-5 h-5 text-[#8C0A09] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-white">Phone / WhatsApp</p>
-                  <p>+91 XXXXX XXXXX</p>
+                  <p>+91 8409949407</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">

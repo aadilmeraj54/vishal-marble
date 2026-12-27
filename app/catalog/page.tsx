@@ -105,7 +105,7 @@ export default function CatalogPage() {
     const text = encodeURIComponent(
       `Hello Vishal Marble, I would like a quote for:\n- ${product.name} (${product.category})\n- Rate: ₹${product.price} / ${product.unit}\n- Required: ${qty} ${product.unit}\n- Estimated Total: ₹${total.toLocaleString("en-IN")}`
     );
-    window.open(`https://wa.me/919999999999?text=${text}`, "_blank");
+    window.open(`https://wa.me/918409949407?text=${text}`, "_blank");
   };
 
   return (
