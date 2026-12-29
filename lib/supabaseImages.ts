@@ -1,30 +1,38 @@
-import { createClient } from "@supabase/supabase-js";
+export const SUPABASE_URL = "https://hfvopvodzisfgcrtvpti.supabase.co";
+export const BORING_FITTINGS_BUCKET = "boring-fittings-v2";
 
-const SUPABASE_URL = "https://hfvopvodzisfgcrtvptl.supabase.co";
-const BUCKET_NAME = "products";
-
-export function getProductImageUrl(filename: string): string {
-  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${encodeURIComponent(
-    filename
-  )}`;
+export function getBoringFittingImageUrl(filePath: string): string {
+  const cleanPath = filePath.replace(/^\/+/, "");
+  return `${SUPABASE_URL}/storage/v1/object/public/${BORING_FITTINGS_BUCKET}/${cleanPath}`;
 }
 
-export async function listAllProductImages(): Promise<{ name: string; url: string }[]> {
+export async function listAllProductImages(bucket: string = BORING_FITTINGS_BUCKET) {
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!anonKey) return [];
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (anonKey) {
+    headers.apikey = anonKey;
+    headers.Authorization = `Bearer ${anonKey}`;
+  }
 
-  const supabase = createClient(SUPABASE_URL, anonKey);
-  const { data, error } = await supabase.storage.from(BUCKET_NAME).list("", {
-    limit: 200,
-    sortBy: { column: "name", order: "asc" },
-  });
+  try {
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ prefix: "", limit: 1000 }),
+      cache: "no-store",
+    });
 
-  if (error || !data) return [];
-
-  return data
-    .filter((file) => !file.name.startsWith(".") && file.id !== null)
-    .map((file) => ({
-      name: file.name,
-      url: getProductImageUrl(file.name),
-    }));
+    if (!res.ok) return [];
+    const files: Array<{ name: string }> = await res.json();
+    return files
+      .filter((file) => file.name && !file.name.startsWith("."))
+      .map((file) => ({
+        name: file.name,
+        url: `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${file.name}`,
+      }));
+  } catch {
+    return [];
+  }
 }

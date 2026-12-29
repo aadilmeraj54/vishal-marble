@@ -1,100 +1,86 @@
-export type SizeVariant = {
-  size: string;   // e.g. '2"', '3"', '500L'
-  price: number;  // price in ₹ for that exact size
-  inStock: boolean;
-};
+import { getBoringFittingImageUrl } from "@/lib/supabaseImages";
 
-export type FittingItem = {
+export interface BoringFittingVariant {
+  label: string;
+  price?: number;
+  unit?: string;
+}
+
+export interface BoringFittingItem {
   id: string;
   name: string;
   category:
-    | "CPVC Pipes"
-    | "PVC / UPVC"
-    | "Borewell Pipes"
-    | "Water Tanks"
-    | "Valves & Fittings";
-  brand: string;
-  unit: string; // e.g. "10 ft length", "piece", "tank"
-  tag?: string;
-  variants: SizeVariant[];
-};
+    | "CPVC Pipes & Fittings"
+    | "PVC / UPVC Pipes"
+    | "Borewell Column Pipes"
+    | "Water Storage Tanks"
+    | "Valves & Accessories";
+  price?: number;
+  unit?: string;
+  variants?: BoringFittingVariant[];
+  image: string;
+  inStock?: boolean;
+  description?: string;
+}
 
-// EDIT ANY PRODUCT, SIZE, OR PRICE HERE — the page updates automatically!
-export const BORING_FITTINGS_DATA: FittingItem[] = [
+export const BORING_FITTINGS_BUCKET = "boring-fittings-v2";
+
+// Swap each filename below to match the exact file name inside `boring-fittings-v2`
+export const boringFittings: BoringFittingItem[] = [
   {
-    id: "bf-pvc-pipe",
-    name: "PVC / UPVC Plumbing Pipe",
-    category: "PVC / UPVC",
-    brand: "Schedule 40",
-    unit: "10 ft length",
-    tag: "Best Seller",
+    id: "bf-cpvc-elbow-90",
+    name: "CPVC 90° Elbow",
+    category: "CPVC Pipes & Fittings",
+    price: 0,
+    unit: "pc",
     variants: [
-      { size: '½"', price: 160, inStock: true },
-      { size: '¾"', price: 210, inStock: true },
-      { size: '1"', price: 290, inStock: true },
-      { size: '1½"', price: 440, inStock: true },
-      { size: '2"', price: 610, inStock: true },
-      { size: '3"', price: 920, inStock: true },
-      { size: '4"', price: 1280, inStock: true },
+      { label: '1/2"', unit: "pc" },
+      { label: '3/4"', unit: "pc" },
+      { label: '1"', unit: "pc" },
     ],
+    image: getBoringFittingImageUrl("cpvc-elbow-90.webp"),
+    inStock: true,
   },
   {
-    id: "bf-cpvc-pipe",
-    name: "CPVC Hot & Cold Water Pipe",
-    category: "CPVC Pipes",
-    brand: "Heavy Duty (SDR 11)",
-    unit: "10 ft length",
-    tag: "Popular",
+    id: "bf-upvc-pipe",
+    name: "UPVC Pressure Pipe",
+    category: "PVC / UPVC Pipes",
+    price: 0,
+    unit: "length",
     variants: [
-      { size: '½"', price: 240, inStock: true },
-      { size: '¾"', price: 320, inStock: true },
-      { size: '1"', price: 460, inStock: true },
-      { size: '1¼"', price: 640, inStock: true },
-      { size: '1½"', price: 820, inStock: true },
-      { size: '2"', price: 1150, inStock: true },
+      { label: '1"', unit: "length" },
+      { label: '1.5"', unit: "length" },
+      { label: '2"', unit: "length" },
     ],
+    image: getBoringFittingImageUrl("upvc-pipe.webp"),
+    inStock: true,
   },
   {
-    id: "bf-borewell-column",
+    id: "bf-column-pipe",
     name: "Borewell Column Pipe",
-    category: "Borewell Pipes",
-    brand: "Submersible Grade",
-    unit: "10 ft length",
-    tag: "Heavy Duty",
+    category: "Borewell Column Pipes",
+    price: 0,
+    unit: "length",
     variants: [
-      { size: '1¼"', price: 780, inStock: true },
-      { size: '1½"', price: 950, inStock: true },
-      { size: '2"', price: 1280, inStock: true },
-      { size: '3"', price: 1950, inStock: true },
-      { size: '4"', price: 2650, inStock: true },
+      { label: '1" Heavy', unit: "length" },
+      { label: '1.25" Heavy', unit: "length" },
+      { label: '1.5" Heavy', unit: "length" },
     ],
+    image: getBoringFittingImageUrl("column-pipe.webp"),
+    inStock: true,
   },
   {
     id: "bf-water-tank",
-    name: "Triple-Layer Water Storage Tank",
-    category: "Water Tanks",
-    brand: "Food Grade UV",
+    name: "Multi-Layer Water Tank",
+    category: "Water Storage Tanks",
+    price: 0,
     unit: "tank",
     variants: [
-      { size: "500L", price: 3600, inStock: true },
-      { size: "750L", price: 5200, inStock: true },
-      { size: "1000L", price: 6800, inStock: true },
-      { size: "1500L", price: 9900, inStock: true },
-      { size: "2000L", price: 13200, inStock: true },
+      { label: "500L", unit: "tank" },
+      { label: "1000L", unit: "tank" },
+      { label: "2000L", unit: "tank" },
     ],
-  },
-  {
-    id: "bf-brass-valve",
-    name: "Brass Ball Valve (Threaded)",
-    category: "Valves & Fittings",
-    brand: "Lead-Free Brass",
-    unit: "piece",
-    variants: [
-      { size: '½"', price: 280, inStock: true },
-      { size: '¾"', price: 390, inStock: true },
-      { size: '1"', price: 540, inStock: true },
-      { size: '1½"', price: 890, inStock: true },
-      { size: '2"', price: 1250, inStock: true },
-    ],
+    image: getBoringFittingImageUrl("water-tank-1000l.webp"),
+    inStock: true,
   },
 ];
