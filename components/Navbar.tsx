@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import {useState, useEffect} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShoppingBag, Menu, X } from "lucide-react";
@@ -15,6 +15,8 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   const pathname = usePathname();
   const { openCart, totalItems } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -60,7 +62,7 @@ export default function Navbar() {
             aria-label="Open quote cart"
           >
             <ShoppingBag className="w-5 h-5" />
-            {totalItems > 0 && (
+            {mounted && totalItems > 0 && (
               <span className="absolute -top-1.5 -right-1.5 bg-[#8C0A09] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {totalItems}
               </span>
