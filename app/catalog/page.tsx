@@ -1,5 +1,7 @@
 "use client";
 
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -38,6 +40,8 @@ const collections = [
 ];
 
 export default function HomePage() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   const { openCart, totalItems } = useCart();
 
   return (
@@ -82,7 +86,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 <ShoppingBag className="h-4 w-4" />
-                Quote Cart ({totalItems})
+                Quote Cart ({mounted ? totalItems : 0})
               </button>
             </div>
           </motion.div>

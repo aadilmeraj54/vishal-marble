@@ -9,6 +9,7 @@ import { useCart } from "./CartContext";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/catalog", label: "Catalog" },
+  { href: "/granite", label: "Granite" },
   { href: "/boring-fittings", label: "Boring & Pipes" },
   { href: "/calculator", label: "Calculator" },
   { href: "/contact", label: "Contact" },
@@ -40,7 +41,7 @@ export default function Navbar() {
             const active = pathname === link.href;
             return (
               <Link
-                key={link.href}
+                key={`${link.href}-${link.label}`}
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
                   active
@@ -86,7 +87,7 @@ export default function Navbar() {
             const active = pathname === link.href;
             return (
               <Link
-                key={link.href}
+                key={`${link.href}-${link.label}`}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 className={`block px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
