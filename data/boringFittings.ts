@@ -82,5 +82,5 @@ export const boringFittings: BoringFittingItem[] = [
     ],
     image: getBoringFittingImageUrl("water-tank-1000l.webp"),
     inStock: true,
-  },
+  }
 ];

@@ -1,4 +1,4 @@
-export const SUPABASE_URL = "https://hfvopvodzisfgcrtvpti.supabase.co";
+export const SUPABASE_URL = "https://hfvopvodzisfgcrtvptl.supabase.co";
 export const BORING_FITTINGS_BUCKET = "boring-fittings-v2";
 
 export function getBoringFittingImageUrl(filePath: string): string {
