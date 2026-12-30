@@ -27,7 +27,7 @@ const collections = [
     title: "Granite Collection",
     subtitle: "Absolute Black, Black Galaxy, Flamed & counter slabs",
     meta: "₹100 / sq. ft.",
-    href: "/catalog?category=Granite",
+    href: "/granite",
     badge: "Stone",
   },
   {
