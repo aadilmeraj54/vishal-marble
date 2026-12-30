@@ -11,6 +11,8 @@ const navLinks = [
   { href: "/catalog", label: "Catalog" },
   { href: "/granite", label: "Granite" },
   { href: "/boring-fittings", label: "Boring & Pipes" },
+  { href: "/idols-decor", label: "Idols & Decor" },
+  { href: "/sanitaryware", label: "Sanitaryware" },
   { href: "/calculator", label: "Calculator" },
   { href: "/contact", label: "Contact" },
 ];
