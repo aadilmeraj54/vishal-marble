@@ -147,7 +147,55 @@ export default function HomePage() {
             </motion.div>
           ))}
         </div>
-      </section>
+      
+{/* Row 2: 4 Cards (Idols & Decor, Sanitaryware, Wall Tiles, Floor Tiles) */}
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+  <a href="/idols-decor" className="group bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+    <div>
+      <div className="flex items-center justify-between mb-5">
+        <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-[#223631]">✦</div>
+        <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-amber-100 text-amber-800">ARTISAN</span>
+      </div>
+      <h3 className="font-serif text-xl font-bold text-[#223631]">Idols &amp; Decor</h3>
+      <p className="text-sm text-gray-600 mt-2 leading-relaxed">Hand-carved Hindu idols, marble plates, thalis, and sacred home temple decor.</p>
+    </div>
+    <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#8C0A09] group-hover:translate-x-1 transition-transform">Browse Section →</div>
+  </a>
+  <a href="/sanitaryware" className="group bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+    <div>
+      <div className="flex items-center justify-between mb-5">
+        <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-[#223631]">💧</div>
+        <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-sky-100 text-sky-800">BATHROOM</span>
+      </div>
+      <h3 className="font-serif text-xl font-bold text-[#223631]">Sanitaryware</h3>
+      <p className="text-sm text-gray-600 mt-2 leading-relaxed">Premium wash basins, western commodes, showers, faucets, and fittings.</p>
+    </div>
+    <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#8C0A09] group-hover:translate-x-1 transition-transform">Browse Section →</div>
+  </a>
+  <a href="/wall-tiles" className="group bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+    <div>
+      <div className="flex items-center justify-between mb-5">
+        <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-[#223631]">▦</div>
+        <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-yellow-100 text-yellow-800">SURFACES</span>
+      </div>
+      <h3 className="font-serif text-xl font-bold text-[#223631]">Wall Tiles</h3>
+      <p className="text-sm text-gray-600 mt-2 leading-relaxed">Bathroom, kitchen backsplash, 3D elevation, and feature wall tiles.</p>
+    </div>
+    <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#8C0A09] group-hover:translate-x-1 transition-transform">Browse Section →</div>
+  </a>
+  <a href="/floor-tiles" className="group bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+    <div>
+      <div className="flex items-center justify-between mb-5">
+        <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-[#223631]">▤</div>
+        <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-blue-100 text-blue-800">FLOORING</span>
+      </div>
+      <h3 className="font-serif text-xl font-bold text-[#223631]">Floor Tiles</h3>
+      <p className="text-sm text-gray-600 mt-2 leading-relaxed">GVT, double-charge vitrified, wooden plank, and heavy-duty parking tiles.</p>
+    </div>
+    <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#8C0A09] group-hover:translate-x-1 transition-transform">Browse Section →</div>
+  </a>
+</div>
+</section>
 
       {/* Why Choose Vishal Marble */}
       <section className="bg-white border-y border-[#E5E2DC] py-20">

@@ -13,6 +13,8 @@ const navLinks = [
   { href: "/boring-fittings", label: "Boring & Pipes" },
   { href: "/idols-decor", label: "Idols & Decor" },
   { href: "/sanitaryware", label: "Sanitaryware" },
+  { href: "/wall-tiles", label: "Wall Tiles" },
+  { href: "/floor-tiles", label: "Floor Tiles" },
   { href: "/calculator", label: "Calculator" },
   { href: "/contact", label: "Contact" },
 ];
